@@ -4,7 +4,6 @@ import net.foxyas.changedaddon.compatibility.ChangedAddonModCompatEvents;
 import net.foxyas.changedaddon.init.*;
 import net.foxyas.changedaddon.network.syncher.ChangedAddonEntityDataSerializers;
 import net.foxyas.changedaddon.world.datafixer.ChangedAddonDataFixer;
-import net.foxyas.changedaddon.network.syncher.ChangedAddonEntityDataSerializers;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
@@ -89,6 +88,7 @@ public class ChangedAddonMod {
 
     private void initCompatibilitiesEvent(final FMLCommonSetupEvent event) {
         event.enqueueWork(ChangedAddonModCompatEvents::registerOptionalEvents);
+        event.enqueueWork(ChangedAddonEntityDataSerializers::checkSerializerIds);
     }
 
     //Thanks :D
