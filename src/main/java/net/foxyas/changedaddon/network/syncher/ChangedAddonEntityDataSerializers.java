@@ -34,4 +34,24 @@ public class ChangedAddonEntityDataSerializers {
         EntityDataSerializers.registerSerializer(LATEX_FAVOR);
         EntityDataSerializers.registerSerializer(AVALI_STYLE_TYPE);
     }
+
+    public static void checkSerializerIds() {
+    try {
+        int baseId = EntityDataSerializers.getSerializerId(LATEX_TARGET_TYPE);
+        int changedId = EntityDataSerializers.getSerializerId(ChangedEntityDataSerializers.BASIC_PLAYER_INFO);
+
+        boolean ok = changedId == baseId + 5;
+        if (ok) {
+            ChangedAddonMod.LOGGER.info(
+                    "EntityDataSerializer id check: ok baseId={} changedId={}",
+                    baseId, changedId);
+        } else {
+            ChangedAddonMod.LOGGER.warn(
+                    "EntityDataSerializer id check: warn baseId={} changedId={}",
+                    baseId, changedId);
+        }
+    } catch (Throwable t) {
+        ChangedAddonMod.LOGGER.warn("EntityDataSerializer id check failed", t);
+    }
+}
 }
